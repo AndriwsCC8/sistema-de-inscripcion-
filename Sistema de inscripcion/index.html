@@ -1,0 +1,242 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Inscripción (Andriws Castillo)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .accordion-button {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: #0056b3;
+        }
+
+        .accordion-body {
+            background-color: #f1f1f1;
+        }
+
+        .form-check-label {
+            margin-right: 15px;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+            margin-top: 10px;
+        }
+
+        /* Ocultar selección de materia inicialmente */
+        #materia-section {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <!-- Formulario de Datos Personales -->
+        <div id="form-section">
+            <h2>Datos Personales</h2>
+            <form id="personal-info-form" class="needs-validation" novalidate>
+                <div class="mb-3">
+                    <label for="name" class="form-label">Nombre</label>
+                    <input type="text" class="form-control" id="name" required>
+                    <div class="invalid-feedback">Este campo es obligatorio.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="province" class="form-label">Provincia</label>
+                    <input type="text" class="form-control" id="province" required>
+                    <div class="invalid-feedback">Este campo es obligatorio.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="city" class="form-label">Ciudad</label>
+                    <input type="text" class="form-control" id="city" required>
+                    <div class="invalid-feedback">Este campo es obligatorio.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="sector" class="form-label">Sector</label>
+                    <input type="text" class="form-control" id="sector" required>
+                    <div class="invalid-feedback">Este campo es obligatorio.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="street" class="form-label">Calle</label>
+                    <input type="text" class="form-control" id="street" required>
+                    <div class="invalid-feedback">Este campo es obligatorio.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="career" class="form-label">Carrera</label>
+                    <select id="career" class="form-select" required>
+                        <option value="">Seleccione una carrera</option>
+                        <option value="desarrollo">Desarrollo de Software</option>
+                        <option value="redes">Redes</option>
+                        <option value="multimedia">Multimedia</option>
+                        <option value="seguridad">Seguridad Informática</option>
+                    </select>
+                    <div class="invalid-feedback">Debe seleccionar una carrera.</div>
+                </div>
+                <button type="button" id="register-btn" class="btn btn-primary">Registrar</button>
+                <button type="button" id="clear-btn" class="btn btn-secondary">Limpiar</button>
+            </form>
+        </div>
+
+        <!-- Selección de Materias -->
+        <div id="materia-section" class="mt-5">
+            <h2>Selección de Materias</h2>
+            <div class="accordion" id="accordionExample">
+                <!-- Primera materia -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            Fundamentos de Programación
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="fundamentosHorarios" id="lu" value="lu">
+                                <label class="form-check-label" for="lu">Lunes 18:00 - 20:00</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="fundamentosHorarios" id="ma" value="ma">
+                                <label class="form-check-label" for="ma">Martes 18:00 - 20:00, Sábado 09:00 - 12:00</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="fundamentosHorarios" id="mi" value="mi">
+                                <label class="form-check-label" for="mi">Miércoles 18:00 - 22:00</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                  <!-- Primera materia -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            Fundamentos de Programación
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="fundamentosHorarios" id="lu" value="lu">
+                                <label class="form-check-label" for="lu">Lunes 18:00 - 20:00</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="fundamentosHorarios" id="ma" value="ma">
+                                <label class="form-check-label" for="ma">Martes 18:00 - 20:00, Sábado 09:00 - 12:00</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="fundamentosHorarios" id="mi" value="mi">
+                                <label class="form-check-label" for="mi">Miércoles 18:00 - 22:00</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+  <!-- Primera materia -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingOne">
+        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+            Fundamentos de Programación
+        </button>
+    </h2>
+    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+        <div class="accordion-body">
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="fundamentosHorarios" id="lu" value="lu">
+                <label class="form-check-label" for="lu">Lunes 18:00 - 20:00</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="fundamentosHorarios" id="ma" value="ma">
+                <label class="form-check-label" for="ma">Martes 18:00 - 20:00, Sábado 09:00 - 12:00</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="fundamentosHorarios" id="mi" value="mi">
+                <label class="form-check-label" for="mi">Miércoles 18:00 - 22:00</label>
+            </div>
+        </div>
+    </div>
+</div>
+  <!-- Primera materia -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingOne">
+        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+            Fundamentos de Programación
+        </button>
+    </h2>
+    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+        <div class="accordion-body">
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="fundamentosHorarios" id="lu" value="lu">
+                <label class="form-check-label" for="lu">Lunes 18:00 - 20:00</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="fundamentosHorarios" id="ma" value="ma">
+                <label class="form-check-label" for="ma">Martes 18:00 - 20:00, Sábado 09:00 - 12:00</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="fundamentosHorarios" id="mi" value="mi">
+                <label class="form-check-label" for="mi">Miércoles 18:00 - 22:00</label>
+            </div>
+        </div>
+    </div>
+</div>
+  <!-- Primera materia -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingOne">
+        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+            Fundamentos de Programación
+        </button>
+    </h2>
+    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+        <div class="accordion-body">
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="fundamentosHorarios" id="lu" value="lu">
+                <label class="form-check-label" for="lu">Lunes 18:00 - 20:00</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="fundamentosHorarios" id="ma" value="ma">
+                <label class="form-check-label" for="ma">Martes 18:00 - 20:00, Sábado 09:00 - 12:00</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="fundamentosHorarios" id="mi" value="mi">
+                <label class="form-check-label" for="mi">Miércoles 18:00 - 22:00</label>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+                <!-- Más materias aquí -->
+            </div>
+
+            <button class="btn btn-primary mt-3">Aceptar</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Validar el formulario
+        document.getElementById("register-btn").addEventListener("click", function() {
+            var form = document.getElementById("personal-info-form");
+            
+            if (form.checkValidity()) {
+                // Si la validación es correcta, mostrar la selección de materias
+                document.getElementById("materia-section").style.display = "block";
+                // Ocultar el formulario de datos personales
+                document.getElementById("form-section").style.display = "none";
+            } else {
+                // Mostrar los mensajes de error
+                form.classList.add("was-validated");
+            }
+        });
+
+        // Limpiar el formulario
+        document.getElementById("clear-btn").addEventListener("click", function() {
+            document.getElementById("personal-info-form").reset();
+            document.getElementById("personal-info-form").classList.remove("was-validated");
+        });
+    </script>
+</body>
+</html>
